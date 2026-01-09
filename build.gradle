@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+    id 'io.quarkus' version '3.30.6'
+}
+
+group 'co.edu.poli'
+version '1.0.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+dependencies {
+    implementation enforcedPlatform("io.quarkus.platform:quarkus-bom:3.30.6")
+    implementation "io.quarkus:quarkus-smallrye-graphql"
+    implementation "io.quarkus:quarkus-mongodb-panache"
+
+    testImplementation "io.quarkus:quarkus-junit5"
+    testImplementation "io.rest-assured:rest-assured"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    // Needed so MicroProfile GraphQL can reliably keep parameter names (instead of arg0, arg1)
+    options.compilerArgs += ['-parameters']
+}
+
+test {
+    useJUnitPlatform()
+}
