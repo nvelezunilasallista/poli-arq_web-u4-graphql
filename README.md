@@ -1,9 +1,17 @@
-# productos-graphql (Quarkus + Java 17 + Mongo Panache + GraphQL + Hexagonal + Reactivo)
+# productos-graphql
 
-Proyecto Quarkus **reactivo de punta a punta** (Mutiny `Uni`) con:
-- **GraphQL** (SmallRye / MicroProfile GraphQL) en `/graphql`
-- **MongoDB Atlas** usando **MongoDB with Panache** (reactivo)
-- **Arquitectura hexagonal** (domain / application / adapters)
+## Integrantes
+1. Luis Alexander Moreno Saavedra
+2. Jerson Reicardo Simbaqueva Buitrago
+3. Néstor Vélez Vargas
+
+## Descripción
+Aplicación en Quarkus que implementa **CRUD de Producto** vía **GraphQL** usando:
+- Quarkus 3.30.6 + Java 17
+- GraphQL (SmallRye / MicroProfile GraphQL) en `/graphql`
+- MongoDB Atlas con **Mongo Panache reactivo**
+- Arquitectura hexagonal (domain / application / adapters)
+- Reactividad de punta a punta con **Mutiny (Uni)**
 
 ## Requisitos
 - JDK 17
@@ -12,8 +20,8 @@ Proyecto Quarkus **reactivo de punta a punta** (Mutiny `Uni`) con:
 - Gradle 9.*
 
 ## Configuración
-Definir la variable de entorno:
-### 
+Definir la variable de entorno (usar un username y password correctos):
+
 ```
 MONGO_CONNECTION_STRING="mongodb+srv://USER:PASS@CLUSTER/?retryWrites=true&w=majority"
 ```
